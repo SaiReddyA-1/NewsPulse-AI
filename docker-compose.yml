@@ -1,0 +1,21 @@
+services:
+  # NewsPulse AI - Next.js Application
+  # Uses MongoDB Atlas (cloud) - no local MongoDB needed
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: newspulse-app
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGODB_URI=${MONGODB_URI:-mongodb+srv://newspulse:hLLnVJlroLZBOKfi@newspulse.hx77vjc.mongodb.net/?appName=newspulse}
+      - MONGODB_DB_NAME=${MONGODB_DB_NAME:-newspulse}
+      - NEWS_API_KEY=${NEWS_API_KEY:-}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - GROQ_MODEL_NAME=${GROQ_MODEL_NAME:-llama-3.3-70b-versatile}
+      - SMTP_EMAIL=${SMTP_EMAIL:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin}
+    restart: unless-stopped

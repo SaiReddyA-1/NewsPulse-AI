@@ -660,3 +660,15 @@ newspulse-ai/
 ## License
 
 This project was built as a final year capstone project for academic purposes.
+
+---
+
+## Tests
+
+The client-side article cache (`src/lib/cache.ts`) has unit tests that run on Node's built-in test runner, so no extra dependencies are needed:
+
+```bash
+npm test
+```
+
+They cover ordering and category filtering, overwrite on the same `articleId`, TTL staleness, recovery from corrupt `localStorage` data, delta sync (the `since` parameter and merge), network failure handling, and deletion sync (throttled by the 5 minute interval, removes articles the server no longer has). `localStorage` and `fetch` are replaced with small in-memory fakes. The same suite runs in GitHub Actions on every push and pull request. Node 22.18 or newer is required, because the tests are TypeScript files run directly.
